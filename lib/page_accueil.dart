@@ -11,6 +11,63 @@ class PageAccueil extends StatelessWidget {
       appBar: AppBar(
         title: const Text("Accueil"),
       ),
+
+      // ====== DRAWER (menu latéral) ======
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(
+                color: Colors.blue,
+              ),
+              child: Text(
+                "Menu de navigation",
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 22,
+                ),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.home),
+              title: const Text("Accueil"),
+              onTap: () {
+                // On ferme simplement le menu si on est déjà sur Accueil
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.person),
+              title: const Text("Profil"),
+              onTap: () {
+                Navigator.pop(context); // fermer le menu
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const PageProfil(),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.info),
+              title: const Text("Infos"),
+              onTap: () {
+                Navigator.pop(context); // fermer le menu
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const PageInfos(),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+      // ====== FIN DRAWER ======
+
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
